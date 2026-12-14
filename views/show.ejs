@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<h2><%= diary.title %></h2>
+<p class="meta"><%= new Date(diary.date).toLocaleDateString('ko-KR') %></p>
+<p class="content"><%= diary.content %></p>
+<p>
+  <a href="/diaries/<%= diary._id %>/edit">수정</a> |
+  <a href="/">목록</a>
+</p>
+<form action="/diaries/<%= diary._id %>?_method=DELETE" method="POST"
+      onsubmit="return confirm('정말 삭제할까요?')">
+  <button type="submit">삭제</button>
+</form>
+</body></html>

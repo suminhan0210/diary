@@ -1,0 +1,6 @@
+<%- include('partials/head') %>
+<h2>일기 수정</h2>
+<form action="/diaries/<%= diary._id %>?_method=PUT" method="POST">
+  <%- include('partials/form', { diary }) %>
+</form>
+</body></html>

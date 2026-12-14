@@ -1,0 +1,8 @@
+<label>날짜</label>
+<input type="date" name="date"
+  value="<%= diary ? new Date(diary.date).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10) %>">
+<label>제목</label>
+<input type="text" name="title" required value="<%= diary ? diary.title : '' %>">
+<label>내용</label>
+<textarea name="content" required><%= diary ? diary.content : '' %></textarea>
+<button type="submit">저장</button>

@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<p><a href="/diaries/new">✏️ 일기 쓰기</a></p>
+<ul>
+  <% diaries.forEach(d => { %>
+    <li>
+      <a href="/diaries/<%= d._id %>"><%= d.title %></a>
+      <span class="meta"><%= new Date(d.date).toLocaleDateString('ko-KR') %></span>
+    </li>
+  <% }) %>
+  <% if (diaries.length === 0) { %><li>아직 작성된 일기가 없어요.</li><% } %>
+</ul>
+</body></html>
